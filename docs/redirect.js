@@ -10,6 +10,11 @@
   const params = new URLSearchParams(fragment);
   const keys = [...params.keys()].sort();
   const vault = params.get("vault") || "";
+
+  // Obsidian assigns a vault a different ID on every device, so the ID in a link
+  // only matches the device it was copied from. The vault's name is the same
+  // everywhere. Links keep their published ID; the bridge opens the vault by name.
+  const VAULT_NAMES = new Map([["8a84d1440be1405d", "Studio Vault"]]);
   const uid = params.get("uid") || "";
 
   // Never accept unrecognized options: Advanced URI also supports file writes and commands.
@@ -29,8 +34,10 @@
     return;
   }
 
+  // An unlisted vault ID is passed through unchanged, as before.
+  const vaultTarget = VAULT_NAMES.get(vault.toLowerCase()) || vault;
   const target = "obsidian://advanced-uri?vault=" +
-    encodeURIComponent(vault) + "&uid=" + encodeURIComponent(uid);
+    encodeURIComponent(vaultTarget) + "&uid=" + encodeURIComponent(uid);
   action.href = target;
   action.hidden = false;
   status.textContent = "Opening your Studio note…";
