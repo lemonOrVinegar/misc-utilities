@@ -13,6 +13,7 @@ https://lemonOrVinegar.github.io/misc-utilities/#vault=ef6ca3e3b524d22f&uid=exam
 ```
 
 - `vault`: the **16-character Obsidian vault ID**, *not* its name. Use Obsidian's vault switcher to copy it.
+  - Obsidian gives a vault a **different ID on each device**, so an ID only opens the vault on the device it was copied from. For the Studio vault, the bridge recognises the published ID (`8a84d1440be1405d`) and opens the vault by its **name** (`Studio Vault`), which is the same on every device. Links do not change. The vault must be named `Studio Vault` on each device. Any other vault ID is passed through unchanged.
 - `uid`: the unique, stable, opaque `id` from the note's YAML frontmatter.
 - The page accepts **only** these two values. No filename, folder, command, write, search/replace or other Advanced URI options are accepted.
 - It automatically attempts to open Obsidian and shows a fallback button in case the browser blocks the app launch.
