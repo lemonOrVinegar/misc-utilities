@@ -8,7 +8,7 @@ const vault = "ef6ca3e3b524d22f";
 const uid = "sample-lighthouse-lilac-river-1234567890ab";
 
 function visit(hash) {
-  const nodes = Object.fromEntries(["status", "detail", "open-link"].map(id => [id, {
+  const nodes = Object.fromEntries(["status", "detail", "open-link", "eyebrow"].map(id => [id, {
     textContent: "", hidden: true, href: ""
   }]));
   const opened = [];
@@ -37,10 +37,27 @@ test("opens the Studio vault by name when a link carries its published ID", () =
   }
 });
 
+test("opens the Recipes vault by name when a link carries its published ID", () => {
+  for (const id of ["5137281d3dc952ab", "5137281D3DC952AB"]) {
+    const result = visit(`#vault=${id}&uid=${uid}`);
+    const expected = `obsidian://advanced-uri?vault=Recipes&uid=${uid}`;
+    assert.deepEqual(result.opened, [expected]);
+    assert.equal(result.nodes["open-link"].href, expected);
+    assert.equal(result.nodes.eyebrow.textContent, "RECIPES");
+  }
+});
+
+test("leaves the page's Studio wording alone for a Studio link", () => {
+  const result = visit(`#vault=8a84d1440be1405d&uid=${uid}`);
+  assert.equal(result.nodes.eyebrow.textContent, "");
+  assert.equal(result.nodes.status.textContent, "Opening your Studio note…");
+});
+
 for (const [label, hash] of [
   ["missing vault", `#uid=${uid}`],
   ["named vault", `#vault=studio&uid=${uid}`],
   ["vault name in the link", `#vault=Studio%20Vault&uid=${uid}`],
+  ["Recipes vault name in the link", `#vault=Recipes&uid=${uid}`],
   ["duplicate UID", `#vault=${vault}&uid=${uid}&uid=other-id`],
   ["extra command", `#vault=${vault}&uid=${uid}&commandid=workspace%3Aclose`],
   ["extra write option", `#vault=${vault}&uid=${uid}&data=test`],
