@@ -1,4 +1,4 @@
-// Static, navigation-only Studio link resolver.
+// Static, navigation-only link resolver for Studio and Recipes notes.
 // Only the URL fragment is read; no network calls, storage, dependencies, or analytics.
 (() => {
   "use strict";
@@ -14,7 +14,10 @@
   // Obsidian assigns a vault a different ID on every device, so the ID in a link
   // only matches the device it was copied from. The vault's name is the same
   // everywhere. Links keep their published ID; the bridge opens the vault by name.
-  const VAULT_NAMES = new Map([["8a84d1440be1405d", "Studio Vault"]]);
+  const VAULT_NAMES = new Map([
+    ["8a84d1440be1405d", "Studio Vault"],
+    ["5137281d3dc952ab", "Recipes"]
+  ]);
   const uid = params.get("uid") || "";
 
   // Never accept unrecognized options: Advanced URI also supports file writes and commands.
@@ -41,6 +44,12 @@
   action.href = target;
   action.hidden = false;
   status.textContent = "Opening your Studio note…";
+  if (vaultTarget === "Recipes") {
+    document.title = "Open recipe";
+    const eyebrow = document.getElementById("eyebrow"); // absent if the browser cached an older page
+    if (eyebrow) eyebrow.textContent = "RECIPES";
+    status.textContent = "Opening your recipe…";
+  }
   detail.textContent = "If Obsidian doesn't open automatically, use the button.";
 
   // The button is a fallback for browsers that block automatic app launches.
